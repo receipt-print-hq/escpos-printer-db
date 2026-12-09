@@ -633,6 +633,135 @@
             "notes": "Kefar KR-306 printer with 200mm/s speed\n",
             "vendor": "Kefar"
         },
+        "NBTP-5880": {
+            "codePages": {
+                "0": "CP437"
+            },
+            "colors": {
+                "0": "black"
+            },
+            "features": {
+                "barcodeA": true,
+                "barcodeB": true,
+                "bitImageColumn": true,
+                "bitImageRaster": true,
+                "graphics": true,
+                "highDensity": true,
+                "paperFullCut": false,
+                "paperPartCut": false,
+                "pdf417Code": true,
+                "pulseBel": false,
+                "pulseStandard": true,
+                "qrCode": true,
+                "starCommands": false
+            },
+            "fonts": {
+                "0": {
+                    "columns": 32,
+                    "name": "Font A"
+                },
+                "1": {
+                    "columns": 42,
+                    "name": "Font B"
+                }
+            },
+            "media": {
+                "dpi": 203,
+                "width": {
+                    "mm": 57.5,
+                    "pixels": 384
+                }
+            },
+            "name": "NBTP-5880",
+            "notes": "NETBYE NBTP-5880 58mm direct thermal receipt printer. 203 dpi, 384 dots per line, 48mm print width, 90mm/s. Manual tear-off rather than an auto cutter. Drives a cash drawer at DC 12V/1A.\nThe vendor specification lists ESC/POS compatibility, 1D barcodes (UPC-A, UPC-E, EAN-13, EAN-8, CODE39, ITF25, CODABAR, CODE93, CODE128) and 2D barcodes (PDF417, QR Code, DATA Matrix), so the default profile is used as the base.\nFont columns are derived from the character sizes given for the NBTP-8080 in the same series (Font A 12x24 dots, Font B 9x17 dots) over this model's 384 dot line; the NBTP-5880 specification does not state them directly.\nCode page support has not been confirmed against a physical unit, so only CP437 is claimed here.\n",
+            "vendor": "NETBYE"
+        },
+        "NBTP-8040": {
+            "codePages": {
+                "0": "CP437"
+            },
+            "colors": {
+                "0": "black"
+            },
+            "features": {
+                "barcodeA": true,
+                "barcodeB": true,
+                "bitImageColumn": true,
+                "bitImageRaster": true,
+                "graphics": true,
+                "highDensity": true,
+                "paperFullCut": true,
+                "paperPartCut": true,
+                "pdf417Code": true,
+                "pulseBel": false,
+                "pulseStandard": true,
+                "qrCode": true,
+                "starCommands": false
+            },
+            "fonts": {
+                "0": {
+                    "columns": 48,
+                    "name": "Font A"
+                },
+                "1": {
+                    "columns": 64,
+                    "name": "Font B"
+                }
+            },
+            "media": {
+                "dpi": 203,
+                "width": {
+                    "mm": 80,
+                    "pixels": 576
+                }
+            },
+            "name": "NBTP-8040",
+            "notes": "NETBYE NBTP-8040 80mm direct thermal receipt printer with auto cutter. 203 dpi, 576 dots per line, 72mm print width, 200mm/s, 128 kbyte input buffer, 256 kbyte NV flash. Interface options: USB+Ethernet, USB+LAN+RS232, USB+Wi-Fi, USB+Bluetooth. A paper separator allows 58mm rolls (48mm print width).\nThe vendor specification lists ESC/POS compatibility, bitmap download and printing (max 20K per bitmap), 1D barcodes (UPC-A, UPC-E, EAN-13, EAN-8, CODE39, ITF25, CODABAR, CODE93, CODE128) and 2D barcodes (PDF417, QR Code, DATA Matrix).\nFont columns are derived from the specified character sizes (Font A 12x24 dots, Font B 9x17 dots) over a 576 dot line.\nThe specification confirms an auto cutter but does not distinguish full from partial cut, so both are left at the default profile's values rather than being narrowed.\nCode page support has not been confirmed against a physical unit, so only CP437 is claimed here.\n",
+            "vendor": "NETBYE"
+        },
+        "NBTP-8080": {
+            "codePages": {
+                "0": "CP437"
+            },
+            "colors": {
+                "0": "black"
+            },
+            "features": {
+                "barcodeA": true,
+                "barcodeB": true,
+                "bitImageColumn": true,
+                "bitImageRaster": true,
+                "graphics": true,
+                "highDensity": true,
+                "paperFullCut": true,
+                "paperPartCut": true,
+                "pdf417Code": true,
+                "pulseBel": false,
+                "pulseStandard": true,
+                "qrCode": true,
+                "starCommands": false
+            },
+            "fonts": {
+                "0": {
+                    "columns": 48,
+                    "name": "Font A"
+                },
+                "1": {
+                    "columns": 64,
+                    "name": "Font B"
+                }
+            },
+            "media": {
+                "dpi": 203,
+                "width": {
+                    "mm": 80,
+                    "pixels": 576
+                }
+            },
+            "name": "NBTP-8080",
+            "notes": "NETBYE NBTP-8080 80mm direct thermal receipt printer with auto cutter. 203 dpi, 576 dots per line, 72mm print width, 160mm/s, 128 kbyte input buffer. Also sold in a 58mm configuration (384 dots, 48mm print width).\nThe vendor specification lists ESC/POS compatibility, bitmap download and printing (max 20K per bitmap), 1D barcodes (UPC-A, UPC-E, EAN-13, EAN-8, CODE39, ITF25, CODABAR, CODE93, CODE128) and 2D barcodes (PDF417, QR Code, DATA Matrix).\nFont columns are derived from the specified character sizes (Font A 12x24 dots, Font B 9x17 dots) over a 576 dot line.\nThe specification confirms an auto cutter but does not distinguish full from partial cut, so both are left at the default profile's values rather than being narrowed.\nCode page support has not been confirmed against a physical unit, so only CP437 is claimed here.\n",
+            "vendor": "NETBYE"
+        },
         "NT-5890K": {
             "codePages": {
                 "0": "CP437",
@@ -3786,6 +3915,49 @@
             "name": "TUP500 Series",
             "notes": "Star TUP500 thermal printer series with ESC/POS emulation enabled",
             "vendor": "Star Micronics"
+        },
+        "XP-Q80K": {
+            "codePages": {
+                "0": "CP437"
+            },
+            "colors": {
+                "0": "black"
+            },
+            "features": {
+                "barcodeA": false,
+                "barcodeB": false,
+                "bitImageColumn": false,
+                "bitImageRaster": true,
+                "graphics": false,
+                "highDensity": true,
+                "paperFullCut": true,
+                "paperPartCut": false,
+                "pdf417Code": false,
+                "pulseBel": false,
+                "pulseStandard": false,
+                "qrCode": false,
+                "starCommands": false
+            },
+            "fonts": {
+                "0": {
+                    "columns": 42,
+                    "name": "Font A"
+                },
+                "1": {
+                    "columns": 56,
+                    "name": "Font B"
+                }
+            },
+            "media": {
+                "dpi": 203,
+                "width": {
+                    "mm": 80,
+                    "pixels": 576
+                }
+            },
+            "name": "XP-Q80K",
+            "notes": "Xprinter XP-Q80K, 80mm thermal receipt printer with auto-cutter. After an auto-cut it beeps until the ticket is torn off; this is controlled by the beeper bit (0x02) of the software DIP switches, written with the vendor command 1F 1B 1F BF n, which sets all DIP switches at once. On the tested unit n = 0x28 turns the beeper off and n = 0x2A turns it on; the printer must be power-cycled to apply it. The meaning of the other DIP bits is unknown. The printer accepts one TCP connection at a time.\n",
+            "vendor": "Xprinter"
         },
         "YHD-8390": {
             "codePages": {
