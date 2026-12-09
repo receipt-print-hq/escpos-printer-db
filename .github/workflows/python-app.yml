@@ -40,3 +40,9 @@ jobs:
     - name: Run collator script
       run: |
         python scripts/collate.py
+    - name: Check that dist is up to date
+      run: |
+        if ! git diff --exit-code dist/; then
+          echo "::error::dist/ is out of date. Run python scripts/collate.py and commit the result."
+          exit 1
+        fi
