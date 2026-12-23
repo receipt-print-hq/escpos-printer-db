@@ -3902,6 +3902,7 @@ profiles:
       dpi: 203
       width:
         mm: 80
+        pixels: "Unknown"
 
     name: "TUP500 Series"
 

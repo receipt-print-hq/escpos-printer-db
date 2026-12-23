@@ -1,0 +1,48 @@
+# Publishes a GitHub Release with checksummed assets when a version tag is pushed.
+# Tag format: vYY.MM.DD (or vYY.MM.DD.N for a second release on the same day).
+
+name: Release
+
+on:
+  push:
+    tags: [ "v*" ]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v7
+    - name: Set up Python 3.14
+      uses: actions/setup-python@v7.0.0
+      with:
+        python-version: "3.14"
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install pyyaml pyaml jsonschema
+    - name: Check that dist is up to date
+      run: |
+        python scripts/collate.py
+        if ! git diff --exit-code dist/; then
+          echo "::error::dist/ is out of date. Run python scripts/collate.py and commit the result."
+          exit 1
+        fi
+    - name: Build release assets
+      run: |
+        python scripts/release.py build --version "$GITHUB_REF_NAME" --out release
+    - name: Verify release assets
+      run: |
+        python scripts/release.py verify release
+        cd release && sha256sum --check SHA256SUMS
+    - name: Publish GitHub Release
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        python scripts/release.py notes release > notes.md
+        gh release create "$GITHUB_REF_NAME" release/* \
+          --title "$GITHUB_REF_NAME" --notes-file notes.md
