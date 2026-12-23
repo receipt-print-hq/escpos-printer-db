@@ -9,5 +9,6 @@ TUP500:
   media:
     width:
       mm: 80
+      pixels: Unknown
     dpi: 203
 ...
