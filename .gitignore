@@ -1,3 +1,6 @@
 *.swp
 *.swo
 *.swn
+release/
+__pycache__/
+.pytest_cache/

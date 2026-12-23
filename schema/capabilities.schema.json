@@ -1,0 +1,135 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://raw.githubusercontent.com/receipt-print-hq/escpos-printer-db/master/schema/capabilities.schema.json",
+    "title": "ESC/POS printer database: collated capabilities",
+    "description": "Structure of dist/capabilities.json and dist/capabilities.yml as written by scripts/collate.py. In the YAML output the keys of codePages, colors and fonts are integers; scripts/validate.py turns them into strings before checking that file against this schema.",
+    "version": "1.0.0",
+    "type": "object",
+    "required": ["encodings", "profiles"],
+    "additionalProperties": false,
+    "properties": {
+        "encodings": {
+            "description": "Code pages, keyed by encoding identifier. Only encodings used by at least one profile are included.",
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": {"$ref": "#/$defs/encoding"}
+        },
+        "profiles": {
+            "description": "Printer profiles with inheritance already resolved, keyed by profile identifier.",
+            "type": "object",
+            "required": ["default"],
+            "additionalProperties": {"$ref": "#/$defs/profile"}
+        }
+    },
+    "$defs": {
+        "unknown": {
+            "description": "Placeholder for a value that has not been documented for this printer.",
+            "const": "Unknown"
+        },
+        "index": {
+            "description": "Numeric index as used in the ESC/POS command (decimal, no leading zeros).",
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,2})$"
+        },
+        "encoding": {
+            "type": "object",
+            "required": ["name"],
+            "additionalProperties": false,
+            "properties": {
+                "name": {"type": "string", "minLength": 1},
+                "notes": {"type": "string"},
+                "iconv": {"type": "string", "minLength": 1},
+                "python_encode": {"type": "string", "minLength": 1},
+                "data": {
+                    "description": "Characters 0x80-0xFF of the code page: 8 rows of 16 characters.",
+                    "type": "array",
+                    "minItems": 8,
+                    "maxItems": 8,
+                    "items": {"type": "string", "minLength": 16, "maxLength": 16}
+                }
+            }
+        },
+        "profile": {
+            "type": "object",
+            "required": ["codePages", "colors", "features", "fonts", "media", "name", "notes", "vendor"],
+            "additionalProperties": false,
+            "properties": {
+                "name": {"type": "string", "minLength": 1},
+                "vendor": {"type": "string", "minLength": 1},
+                "notes": {"type": "string"},
+                "codePages": {
+                    "description": "Code page table index (ESC t n) mapped to an encoding identifier from 'encodings'.",
+                    "type": "object",
+                    "minProperties": 1,
+                    "propertyNames": {"$ref": "#/$defs/index"},
+                    "additionalProperties": {"type": "string", "minLength": 1}
+                },
+                "colors": {
+                    "type": "object",
+                    "minProperties": 1,
+                    "propertyNames": {"$ref": "#/$defs/index"},
+                    "additionalProperties": {"type": "string", "minLength": 1}
+                },
+                "fonts": {
+                    "type": "object",
+                    "minProperties": 1,
+                    "propertyNames": {"$ref": "#/$defs/index"},
+                    "additionalProperties": {
+                        "type": "object",
+                        "required": ["name", "columns"],
+                        "additionalProperties": false,
+                        "properties": {
+                            "name": {"type": "string", "minLength": 1},
+                            "columns": {"type": "integer", "minimum": 1}
+                        }
+                    }
+                },
+                "features": {"$ref": "#/$defs/features"},
+                "media": {
+                    "type": "object",
+                    "required": ["width"],
+                    "additionalProperties": false,
+                    "properties": {
+                        "dpi": {
+                            "oneOf": [{"type": "integer", "minimum": 1}, {"$ref": "#/$defs/unknown"}]
+                        },
+                        "width": {
+                            "type": "object",
+                            "required": ["mm", "pixels"],
+                            "additionalProperties": false,
+                            "properties": {
+                                "mm": {
+                                    "oneOf": [{"type": "number", "exclusiveMinimum": 0}, {"$ref": "#/$defs/unknown"}]
+                                },
+                                "pixels": {
+                                    "oneOf": [{"type": "integer", "minimum": 1}, {"$ref": "#/$defs/unknown"}]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "features": {
+            "description": "Feature flags. The first seven are required in every profile (see scripts/collate.py).",
+            "type": "object",
+            "required": ["barcodeB", "bitImageColumn", "bitImageRaster", "graphics", "highDensity", "qrCode", "starCommands"],
+            "additionalProperties": false,
+            "properties": {
+                "barcodeA": {"type": "boolean"},
+                "barcodeB": {"type": "boolean"},
+                "bitImageColumn": {"type": "boolean"},
+                "bitImageRaster": {"type": "boolean"},
+                "graphics": {"type": "boolean"},
+                "highDensity": {"type": "boolean"},
+                "paperFullCut": {"type": "boolean"},
+                "paperPartCut": {"type": "boolean"},
+                "pdf417Code": {"type": "boolean"},
+                "pulseBel": {"type": "boolean"},
+                "pulseStandard": {"type": "boolean"},
+                "qrCode": {"type": "boolean"},
+                "starCommands": {"type": "boolean"}
+            }
+        }
+    }
+}
