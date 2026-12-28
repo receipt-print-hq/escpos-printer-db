@@ -973,10 +973,10 @@ profiles:
 
     fonts:
       0:
-        columns: 12
+        columns: 48
         name: "Font A"
       1:
-        columns: 9
+        columns: 64
         name: "Font B"
 
     media:

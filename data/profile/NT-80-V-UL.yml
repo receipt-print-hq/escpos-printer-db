@@ -6,10 +6,10 @@ NT-80-V-UL:
   fonts:
     0:
       name: Font A
-      columns: 12
+      columns: 48
     1:
       name: Font B
-      columns: 9
+      columns: 64
   media:
     width:
       mm: 80
