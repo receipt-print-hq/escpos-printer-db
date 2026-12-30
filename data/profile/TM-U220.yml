@@ -18,4 +18,16 @@ TM-U220:
       # @page 20
       mm: 63.4
       pixels: 400
+  # https://download4.epson.biz/sec_pubs/pos/reference_en/charcode/supported_codepage.html
+  codePages:
+    0: CP437
+    1: CP932
+    2: CP850
+    3: CP860
+    4: CP863
+    5: CP865
+    16: CP1252
+    17: CP866
+    18: CP852
+    19: CP858
 ...
