@@ -3275,14 +3275,14 @@ profiles:
       barcodeB: yes
       bitImageColumn: yes
       bitImageRaster: yes
-      graphics: yes
+      graphics: no
       highDensity: yes
       paperFullCut: yes
       paperPartCut: yes
-      pdf417Code: yes
+      pdf417Code: no
       pulseBel: no
       pulseStandard: yes
-      qrCode: yes
+      qrCode: no
       starCommands: no
 
     fonts:
