@@ -2675,6 +2675,85 @@
             "notes": "Epson TM-T20III, 80mm thermal receipt printer. Feature support is close to the TM-T20II/T88 generation. Default code page PC437, default international character set USA. Epson pages 11 (PC851), 20/21/26 (Thai) and 42/43 (PC1118/PC1119) are omitted for lack of an unambiguous codec mapping.\n",
             "vendor": "Epson"
         },
+        "TM-T20III-58mm": {
+            "codePages": {
+                "0": "CP437",
+                "1": "CP932",
+                "2": "CP850",
+                "3": "CP860",
+                "4": "CP863",
+                "5": "CP865",
+                "12": "CP853",
+                "13": "CP857",
+                "14": "CP737",
+                "15": "ISO_8859-7",
+                "16": "CP1252",
+                "17": "CP866",
+                "18": "CP852",
+                "19": "CP858",
+                "30": "TCVN-3-1",
+                "31": "TCVN-3-2",
+                "32": "CP720",
+                "33": "CP775",
+                "34": "CP855",
+                "35": "CP861",
+                "36": "CP862",
+                "37": "CP864",
+                "38": "CP869",
+                "39": "ISO_8859-2",
+                "40": "ISO_8859-15",
+                "41": "CP1098",
+                "44": "CP1125",
+                "45": "CP1250",
+                "46": "CP1251",
+                "47": "CP1253",
+                "48": "CP1254",
+                "49": "CP1255",
+                "50": "CP1256",
+                "51": "CP1257",
+                "52": "CP1258",
+                "53": "RK1048",
+                "255": "Unknown"
+            },
+            "colors": {
+                "0": "black"
+            },
+            "features": {
+                "barcodeA": true,
+                "barcodeB": true,
+                "bitImageColumn": true,
+                "bitImageRaster": true,
+                "graphics": true,
+                "highDensity": true,
+                "paperFullCut": true,
+                "paperPartCut": true,
+                "pdf417Code": true,
+                "pulseBel": false,
+                "pulseStandard": true,
+                "qrCode": true,
+                "starCommands": false
+            },
+            "fonts": {
+                "0": {
+                    "columns": 35,
+                    "name": "Font A"
+                },
+                "1": {
+                    "columns": 46,
+                    "name": "Font B"
+                }
+            },
+            "media": {
+                "dpi": 203,
+                "width": {
+                    "mm": 52.5,
+                    "pixels": 420
+                }
+            },
+            "name": "TM-T20III (58mm)",
+            "notes": "Epson TM-T20III in standard mode with the 58 mm paper guide installed and the printer's paper width set to 58 mm.\n",
+            "vendor": "Epson"
+        },
         "TM-T70": {
             "codePages": {
                 "0": "CP437",
