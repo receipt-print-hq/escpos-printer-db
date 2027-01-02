@@ -1,0 +1,23 @@
+---
+# Epson TM-T20III Technical Reference Guide, Rev. F, p. 79
+# https://download4.epson.biz/sec_pubs/bs/pdf/TM-T20III_trg_en_revF.pdf#page=79
+TM-T20III-58mm:
+  name: TM-T20III (58mm)
+  vendor: Epson
+  inherits: TM-T20III
+  notes: >
+    Epson TM-T20III in standard mode with the 58 mm paper guide installed
+    and the printer's paper width set to 58 mm.
+  media:
+    width:
+      mm: 52.5
+      pixels: 420
+    dpi: 203
+  fonts:
+    0:
+      name: Font A
+      columns: 35
+    1:
+      name: Font B
+      columns: 46
+...
